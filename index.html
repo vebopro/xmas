@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+ï»¿<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>—~‚µ‚¢‚à‚ÌƒWƒFƒlƒŒ[ƒ^[</title>
+  <title>æ¬²ã—ã„ã‚‚ã®ã‚¸ã‚§ãƒãƒ¬ãƒ¼ã‚¿ãƒ¼</title>
   <style>
     body { font-family: sans-serif; text-align: center; }
     .tanzaku-area { position: relative; display: inline-block; margin-top: 20px; }
@@ -12,13 +12,13 @@
   </style>
 </head>
 <body>
-  <h1>—~‚µ‚¢‚à‚ÌƒWƒFƒlƒŒ[ƒ^[</h1>
+  <h1>æ¬²ã—ã„ã‚‚ã®ã‚¸ã‚§ãƒãƒ¬ãƒ¼ã‚¿ãƒ¼</h1>
 
-  <h2>š—~‚µ‚¢‚à‚ÌEŠè‚¢–‚ğ‘‚¢‚Ä‚ËIi30•¶š‚Ü‚Åj</h2>
-  <textarea id="wish" maxlength="30" placeholder="‚±‚±‚É—~‚µ‚¢‚à‚Ì‚ğ“ü—Í"></textarea>
+  <h2>â˜…æ¬²ã—ã„ã‚‚ã®ãƒ»é¡˜ã„äº‹ã‚’æ›¸ã„ã¦ã­ï¼ï¼ˆ30æ–‡å­—ã¾ã§ï¼‰</h2>
+  <textarea id="wish" maxlength="30" placeholder="ã“ã“ã«æ¬²ã—ã„ã‚‚ã®ã‚’å…¥åŠ›"></textarea>
   <br>
-  <button onclick="generateImage()">‰æ‘œ‚ğ¶¬</button>
-  <button id="tweet-button" disabled>X‚É“Še‚·‚é</button>
+  <button onclick="generateImage()">ç”»åƒã‚’ç”Ÿæˆ</button>
+  <button id="tweet-button" disabled>Xã«æŠ•ç¨¿ã™ã‚‹</button>
 
   <div class="tanzaku-area">
     <canvas id="tanzaku-canvas" width="500" height="500"></canvas>
@@ -28,7 +28,7 @@
     const canvas = document.getElementById('tanzaku-canvas');
     const ctx = canvas.getContext('2d');
     let baseImage = new Image();
-    const fixedImage = '001.jpg'; // ŒÅ’è‚·‚é‰æ‘œƒtƒ@ƒCƒ‹–¼
+    const fixedImage = '001.jpg'; // å›ºå®šã™ã‚‹ç”»åƒãƒ•ã‚¡ã‚¤ãƒ«å
     let generatedImageURL = '';
 
     function loadImage(src, callback) {
@@ -82,7 +82,7 @@
     }
 
     document.getElementById('tweet-button').addEventListener('click', () => {
-      const text = encodeURIComponent('#—~‚µ‚¢‚à‚ÌƒWƒFƒlƒŒ[ƒ^[');
+      const text = encodeURIComponent('#æ¬²ã—ã„ã‚‚ã®ã‚¸ã‚§ãƒãƒ¬ãƒ¼ã‚¿ãƒ¼');
       const url = encodeURIComponent(window.location.href);
       const twitterURL = `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
       window.open(twitterURL, '_blank');
