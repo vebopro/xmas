@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
   <title>欲しいものジェネレーター</title>
   <style>
     body { font-family: sans-serif; text-align: center; }
@@ -14,8 +15,8 @@
 <body>
   <h1>欲しいものジェネレーター</h1>
 
-  <h2>★欲しいもの・願い事を書いてね！（30文字まで）</h2>
-  <textarea id="wish" maxlength="30" placeholder="ここに欲しいものを入力"></textarea>
+  <h2>★欲しいもの・願い事を書いてね！（12文字×2行まで）</h2>
+  <textarea id="wish" maxlength="25" placeholder="12文字×2行まで入力可能&#10;（改行で次の列へ）"></textarea>
   <br>
   <button onclick="generateImage()">画像を生成</button>
   <button id="tweet-button" disabled>Xに投稿する</button>
@@ -44,17 +45,17 @@
     function drawText() {
       const text = document.getElementById('wish').value;
       const lines = text.split('\n'); // 改行で分割
-      const maxCols = 2;
-      const maxRows = 15;
-      const colWidth = 25;
-      const rowHeight = 22;
+      const maxCols = 2;   // 最大2列
+      const maxRows = 12;  // 1列あたり最大12文字
+      const colWidth = 28; // 列の横間隔
+      const rowHeight = 20; // 文字の縦間隔
       const offsetX = 10;
-      const offsetY = 80;
-      const startX = 360 - offsetX + 5;
-      const startY = 80 + offsetY;
+      const offsetY = 65;
+      const startX = 365 - offsetX; // 右側（1列目）の開始X座標
+      const startY = 80 + offsetY;  // 開始Y座標
 
-      ctx.font = '20px sans-serif';
-      ctx.fillStyle = '#fff'; // 文字色を白に変更
+      ctx.font = '18px sans-serif';
+      ctx.fillStyle = '#fff'; // 文字色：白
       ctx.textAlign = 'center';
 
       let col = 0;
