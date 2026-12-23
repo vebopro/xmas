@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>欲しいものジェネレーター</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; }
+    .tanzaku-area { position: relative; display: inline-block; margin-top: 20px; }
+    #tanzaku-canvas { border: 1px solid #ccc; }
+    textarea { width: 250px; height: 40px; resize: none; }
+    button { margin-top: 10px; padding: 10px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>欲しいものジェネレーター</h1>
+
+  <h2>★欲しいもの・願い事を書いてね！（30文字まで）</h2>
+  <textarea id="wish" maxlength="30" placeholder="ここに欲しいものを入力"></textarea>
+  <br>
+  <button onclick="generateImage()">画像を生成</button>
+  <button id="tweet-button" disabled>Xに投稿する</button>
+
+  <div class="tanzaku-area">
+    <canvas id="tanzaku-canvas" width="500" height="500"></canvas>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('tanzaku-canvas');
+    const ctx = canvas.getContext('2d');
+    let baseImage = new Image();
+    const fixedImage = '001.jpg'; // 固定する画像ファイル名
+    let generatedImageURL = '';
+
+    function loadImage(src, callback) {
+      baseImage = new Image();
+      baseImage.onload = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(baseImage, 0, 0, canvas.width, canvas.height);
+        if (callback) callback();
+      };
+      baseImage.src = src;
+    }
+
+    function drawText() {
+      const text = document.getElementById('wish').value;
+      const maxCols = 2;
+      const maxRows = 15;
+      const chars = text.split('');
+      const colWidth = 25;
+      const rowHeight = 22;
+      const offsetX = 10;
+      const offsetY = 80;
+      const startX = 360 - offsetX + 5;
+      const startY = 80 + offsetY;
+
+      ctx.font = '20px sans-serif';
+      ctx.fillStyle = '#000';
+      ctx.textAlign = 'center';
+
+      for (let i = 0; i < chars.length && i < maxCols * maxRows; i++) {
+        const col = Math.floor(i / maxRows);
+        const row = i % maxRows;
+        const x = startX - col * colWidth;
+        const y = startY + row * rowHeight;
+        ctx.fillText(chars[i], x, y);
+      }
+    }
+
+    function generateImage() {
+      loadImage(fixedImage, () => {
+        drawText();
+        const dataURL = canvas.toDataURL();
+        generatedImageURL = dataURL;
+
+        const link = document.createElement('a');
+        link.download = 'wishlist.png';
+        link.href = dataURL;
+        link.click();
+
+        document.getElementById('tweet-button').disabled = false;
+      });
+    }
+
+    document.getElementById('tweet-button').addEventListener('click', () => {
+      const text = encodeURIComponent('#欲しいものジェネレーター');
+      const url = encodeURIComponent(window.location.href);
+      const twitterURL = `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
+      window.open(twitterURL, '_blank');
+    });
+
+    window.onload = () => loadImage(fixedImage);
+  </script>
+</body>
+</html>
