@@ -7,7 +7,7 @@
     body { font-family: sans-serif; text-align: center; }
     .tanzaku-area { position: relative; display: inline-block; margin-top: 20px; }
     #tanzaku-canvas { border: 1px solid #ccc; }
-    textarea { width: 250px; height: 40px; resize: none; }
+    textarea { width: 250px; height: 60px; resize: none; }
     button { margin-top: 10px; padding: 10px; font-size: 16px; }
   </style>
 </head>
@@ -43,9 +43,9 @@
 
     function drawText() {
       const text = document.getElementById('wish').value;
+      const lines = text.split('\n'); // 改行で分割
       const maxCols = 2;
       const maxRows = 15;
-      const chars = text.split('');
       const colWidth = 25;
       const rowHeight = 22;
       const offsetX = 10;
@@ -54,15 +54,30 @@
       const startY = 80 + offsetY;
 
       ctx.font = '20px sans-serif';
-      ctx.fillStyle = '#000';
+      ctx.fillStyle = '#fff'; // 文字色を白に変更
       ctx.textAlign = 'center';
 
-      for (let i = 0; i < chars.length && i < maxCols * maxRows; i++) {
-        const col = Math.floor(i / maxRows);
-        const row = i % maxRows;
-        const x = startX - col * colWidth;
-        const y = startY + row * rowHeight;
-        ctx.fillText(chars[i], x, y);
+      let col = 0;
+      let row = 0;
+
+      for (const line of lines) {
+        const chars = line.split('');
+        for (const char of chars) {
+          if (row >= maxRows) {
+            col++;
+            row = 0;
+          }
+          if (col >= maxCols) break;
+
+          const x = startX - col * colWidth;
+          const y = startY + row * rowHeight;
+          ctx.fillText(char, x, y);
+          row++;
+        }
+        // 改行したら次の列（左側）の先頭へ移動
+        col++;
+        row = 0;
+        if (col >= maxCols) break;
       }
     }
 
