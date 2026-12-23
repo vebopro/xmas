@@ -45,14 +45,14 @@
     function drawText() {
       const text = document.getElementById('wish').value;
       const lines = text.split('\n'); // 改行で分割
-      const maxCols = 2;   // 最大2列
-      const maxRows = 12;  // 1列あたり最大12文字
-      const colWidth = 28; // 列の横間隔
-      const rowHeight = 20; // 文字の縦間隔
+      const maxCols = 2;    // 最大2列
+      const maxRows = 12;   // 1列あたり最大12文字
+      const colWidth = 28;  // 列の横間隔
+      const rowHeight = 22; // 文字の縦間隔（元に戻した値）
       const offsetX = 10;
-      const offsetY = 65;
-      const startX = 365 - offsetX; // 右側（1列目）の開始X座標
-      const startY = 80 + offsetY;  // 開始Y座標
+      const offsetY = 80;   // 開始位置（元に戻した値）
+      const startX = 360 - offsetX + 5; // 右側（1列目）の開始X座標
+      const startY = 80 + offsetY;      // 開始Y座標
 
       ctx.font = '18px sans-serif';
       ctx.fillStyle = '#fff'; // 文字色：白
